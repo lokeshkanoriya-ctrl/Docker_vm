@@ -10,7 +10,7 @@ resource "azurerm_linux_virtual_machine" "Dvm" {
   disable_password_authentication = each.value.disable_password_authentication
 
   network_interface_ids = [
-    data.azurerm_network_interface .dockernic.id
+    data.azurerm_network_interface.dockernic.id
   ]
 
   os_disk {

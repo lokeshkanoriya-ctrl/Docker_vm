@@ -22,6 +22,9 @@ resource "azurerm_key_vault" "ketvault" {
 
     secret_permissions = [
       "Get",
+      "Set",
+      "Delete",
+      "Purge"
     ]
 
     storage_permissions = [
@@ -35,14 +38,14 @@ resource "azurerm_key_vault" "ketvault" {
   }
 }
 
-resource "time_sleep" "wait_30_seconds" {
+resource "time_sleep" "wait_60_seconds" {
   depends_on = [azurerm_key_vault.ketvault]
 
-  create_duration = "30s"
+  create_duration = "60s"
 }
 
 resource "azurerm_key_vault_secret" "vm_pw"{
-  depends_on = [ time_sleep.wait_30_seconds] 
+  depends_on = [ time_sleep.wait_60_seconds] 
   name         = "vm-password"
   value        = "ravi@1234"
   key_vault_id = azurerm_key_vault.ketvault["keyvault1"].id
